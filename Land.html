@@ -4,9 +4,289 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Das Land</title>
-    <link rel="icon" type="image/jpeg" href="Land10.jpg">
+  <link rel="icon" type="image/jpeg" href="Land10.jpg">
   <link rel="stylesheet" href="CSS.css">
   <script src="JavaSkript.js" defer></script>
+  <style>
+    :root {
+      --maxw: 1000px;
+      --accent: #0b5ed7;
+      --muted: #666;
+      --card: #ffffff;
+      --bg: #f4f6f8;
+      --radius: 12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: #111; }
+
+    .page {
+      max-width: var(--maxw);
+      margin: 28px auto;
+      padding: 22px;
+    }
+
+    /* Flagge & Kopfbereich */
+    .flag-wrap {
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(18, 38, 63, 0.06);
+      text-align: center;
+    }
+    .flag-img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    h1 { font-size: 22px; margin: 14px 0 10px; }
+
+    .textbox {
+      border: 1px solid rgba(16, 24, 40, 0.06);
+      padding: 14px;
+      border-radius: 10px;
+      min-height: 120px;
+      max-height: 600px;
+      overflow: auto;
+      background: #f0f0f0;
+      text-align: left;
+    }
+
+    /* Nationalhymne Button & Ausfahrbare Box */
+    .hymne-container {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hymne-btn {
+      padding: 14px 28px;
+      background: #333333;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s;
+    }
+
+    .hymne-btn:hover {
+      background: #555555;
+    }
+
+    .hymne-arrow {
+      font-size: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .hymne-btn.active .hymne-arrow {
+      transform: rotate(180deg);
+    }
+
+    .hymne-lyrics {
+      width: 100%;
+      max-width: 650px;
+      max-height: 0;
+      overflow: hidden;
+      background: #f0f0f0;
+      border-radius: 10px;
+      margin-top: 0;
+      padding: 0 18px;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: max-height 0.4s ease, padding 0.4s ease, margin-top 0.4s ease;
+    }
+
+    .hymne-lyrics.open {
+      max-height: 500px;
+      margin-top: 14px;
+      padding: 18px;
+      border-color: rgba(16, 24, 40, 0.1);
+    }
+
+    /* Staatsführer & Text/Bild-Reihen */
+    .leader-row {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-top: 28px;
+    }
+    .leader-photo {
+      width: 240px;
+      flex: 0 0 240px;
+      border-radius: 10px;
+      height: 320px;
+      object-fit: cover;
+    }
+    .leader-about { flex: 1; }
+
+    /* Wahlposter nebeneinander */
+    .cards-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      justify-content: center;
+    }
+
+    .simple-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(50% - 10px);
+      min-width: 280px;
+      background: #fff;
+      padding: 12px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .simple-card img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .caption {
+      font-weight: bold;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Register / Tabs (Wirtschaft, Gesetze, Währung, Regierung) */
+    .register-section {
+      margin-top: 36px;
+    }
+
+    .register-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 2px solid #28a745;
+    }
+
+    .register-btn {
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background-color: #e4e8ec;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .register-btn:hover {
+      background-color: #d5dce2;
+    }
+
+    .register-btn.active {
+      background-color: #28a745;
+      color: #ffffff;
+      border-color: #28a745;
+    }
+
+    .register-panel {
+      display: none;
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 0 12px 12px 12px;
+      box-shadow: 0 6px 18px rgba(18, 38, 63, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-top: none;
+    }
+
+    .register-panel.active {
+      display: block;
+    }
+
+    .panel-link-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+    }
+    .panel-link-btn:hover {
+      background-color: #218838;
+    }
+
+    /* Aufruf / Hiring */
+    .hiring {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      background: linear-gradient(90deg, #fff, #fcfeff);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 32px;
+      border: 1px solid rgba(11, 94, 215, 0.06);
+    }
+
+    .hiring img {
+      width: 150px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .hiring .text {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hiring .description {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .hiring .population {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+    .label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+
+    @media (max-width: 720px) {
+      .leader-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      .leader-photo {
+        width: 100%;
+        height: 260px;
+        flex: unset;
+      }
+      .simple-card {
+        width: 100%;
+      }
+      .hiring {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+      .hiring img {
+        width: 70%;
+      }
+      .hiring .text {
+        align-items: center;
+      }
+    }
+  </style>
 </head>
   
 <body>
@@ -25,197 +305,9 @@
     <h1>Das Land</h1>
     <p>Mein eigenes Land</p>
   </header>
-
-  <style>
-:root{
---maxw: 1000px;
---accent: #0b5ed7;
---muted: #666;
---card: #ffffff;
---bg: #f4f6f8;
---radius: 12px;
-font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-}
-
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:#111}
-
-.page{
-max-width:var(--maxw);
-margin:28px auto;
-padding:22px;
-}
-
-.flag-wrap{background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(18,38,63,0.06);}
-h1{font-size:20px;margin:12px 0 10px}
-
-.textbox {
-  border: 1px solid rgba(16,24,40,0.06);
-  padding: 14px;
-  border-radius: 10px;
-  min-height: 120px;
-  max-height: 600px;
-  overflow: auto;
-  background: #f0f0f0; 
-}
-
-.leader-row{display:flex;gap:18px;align-items:flex-start;margin-top:18px}
-.leader-photo{width:550px;flex:0 0 220px;border-radius:10px;height:500px;object-fit:cover}
-.leader-about{flex:1}
-
-.cards-row {
-  display: flex;       
-  gap: 20px;           
-  flex-wrap: wrap;     
-}
-
-.simple-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 450px;
-  height: 650px;
-}
-    
-.hiring {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  background: linear-gradient(90deg,#fff,#fcfeff);
-  padding: 20px;
-  border-radius: 10px;
-  margin-top: 18px;
-  border: 1px solid rgba(11,94,215,0.06);
-}
-
-.hiring img {
-  width: 150px;      
-  height: auto;
-  object-fit: cover;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.hiring .text {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hiring .title {
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.hiring .description {
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.hiring .population {
-  font-size: 24px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-@media (max-width:720px){
-  .hiring {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-  }
-  .hiring img {
-    width: 70%;
-    height: auto;
-  }
-  .hiring .text {
-    align-items: center;
-  }
-}
-
-@media (max-width:720px){
-.leader-row{flex-direction:column;align-items:center}
-.leader-photo{width:100%;height:220px;flex:unset}
-}
-
-.muted{color:var(--muted);font-size:13px}
-.label{font-size:13px;color:var(--muted);margin-bottom:6px}
-
-.hymne-btn {
-  margin-top: 18px;
-  padding: 15px 24px;
-  background: #333333;
-  color: #fff;          
-  border: none;
-  border-radius: 16px;
-  cursor: pointer;
-}
-
-.hymne-btn:hover {
-  background: #555555; 
-}
-
-.money-box {
-display: flex;
-flex-direction: column;
-gap: 12px;
-padding: 16px;
-background: #ffffff;
-border-radius: 12px;
-border: 1px solid rgba(0,0,0,0.1);
-width: 550px;
-margin: 0 auto;
-}
-
-
-.money-header {
-font-size: 20px;
-font-weight: bold;
-margin-bottom: 6px;
-}
-
-
-.money-image {
-width: 100%;
-border-radius: 10px;
-}
-
-
-.money-description {
-font-size: 15px;
-line-height: 1.4;
-}
-
-
-.money-extra {
-display: flex;
-flex-direction: column;
-gap: 10px;
-margin-top: 10px;
-}
-
-.money-button {
-  display: block;          /* macht den Button block-level */
-  margin: 20px auto;       /* zentriert horizontal */
-  padding: 16px 32px;      /* Höhe/Breite des Buttons */
-  font-size: 18px;
-  font-weight: bold;
-  border: none;            /* kein Rahmen */
-  cursor: pointer;
-  background-color: #28a745; /* grün */
-  color: white;
-  border-radius: 0;        /* viereckig, keine abgerundeten Ecken */
-}
-
-.money-button:hover {
-  background-color: #218838; /* etwas dunkleres Grün beim Hover */
-}
-
-
-
-</style>
   
   <main class="page">
+    <!-- 1. Flagge & Nationalhymne (Zweites Bild) -->
     <section class="flag-wrap" aria-labelledby="flag-head">
       <img src="Land5.jpg" alt="Landesflagge" class="flag-img" />
       <h1 id="flag-head">Die Flagge von Kardemon</h1>
@@ -224,13 +316,27 @@ margin-top: 10px;
         <p>Kardemon wurde am 25.11.2025 gegründet. Der selbsternannte Anführer ist Frederik Thomsons, welcher das Land auch gegründet hat. Das Flaggendesign wurde noch am gleichen Tag entworfen und umgesetzt.</p>
       </div>
 
-<br>
-      
-      <button class="hymne-btn" onclick="document.getElementById('hymne').play()">Nationalhymne</button>
-      <audio id="hymne" src="Hymne.mp3"></audio>
-      <br>
+      <!-- Nationalhymne Button + Ausfahrbarer Text -->
+      <div class="hymne-container">
+        <button id="hymne-btn" class="hymne-btn" onclick="toggleHymne()">
+          <span id="hymne-btn-text">Nationalhymne</span>
+          <span class="hymne-arrow">▼</span>
+        </button>
+        <audio id="hymne" src="Hymne.mp3" onended="resetHymne()"></audio>
+
+        <div id="hymne-lyrics" class="hymne-lyrics">
+          <h3>Nationalhymne von Kardemon</h3>
+          <p>
+            Hier steht die erste Strophe deiner Nationalhymne,<br>
+            füge hier einfach deinen eigenen Text ein.<br><br>
+            Zweite Strophe der Hymne von Kardemon,<br>
+            mit Zeilenumbrüchen genau so wie du sie brauchst.
+          </p>
+        </div>
+      </div>
     </section>
 
+    <!-- 2. Oberer Bereich aus Skizze 1 (Bild links, Text rechts) -->
     <section class="leader-row" aria-labelledby="leader-head">
       <img src="Land1.jpg" alt="Ich" class="leader-photo" />
       <div class="leader-about">
@@ -241,39 +347,16 @@ margin-top: 10px;
       </div>
     </section>
 
-<div class="cards-row">
-  <section class="simple-card" aria-labelledby="card-head1">
-    <img src="Land6.jpg" alt="Propagandaposter" />
-    <div class="caption" id="card-head1">Wahlposter 1</div>
-  </section>
+    <!-- 3. Wahlposter / Staatsanführer-Karten nebeneinander (Mitte Skizze 1) -->
+    <div class="cards-row">
+      <section class="simple-card" aria-labelledby="card-head1">
+        <img src="Land6.jpg" alt="Propagandaposter" />
+        <div class="caption" id="card-head1">Wahlposter 1</div>
+      </section>
 
-  <section class="simple-card" aria-labelledby="card-head2">
-    <img src="Land8.jpg" alt="Propagandaposter" />
-    <div class="caption" id="card-head2">Wahlposter 2</div>
-  </section>
-</div>
-
-<button class="money-button" onclick="window.location.href='Wirtschaft.html'">
-  Wirtschaft
-</button>
-
-<button class="money-button" onclick="window.location.href='Gesetze.html'">
-  Gesetze
-</button>
-
-
-<section class="hiring" 
-  aria-label="Wir suchen dich"> 
-  <img src="Land7.jpg" alt="Aufruf: Wir suchen dich" /> 
-  <div class="text"> 
-    <div class="description"> Du willst diesem Land beitreten? Dann kontaktiere <a href="mailto:frederikthomsons@gmail.com">frederikthomsons@gmail.com</a> und schreibe, dass du eine Staatsbürgerschaft in Kardemon willst. Oder kontaktiere mich mündlich, wenn du keine E-Mail schreiben möchtest. 
-    </div> 
-    <div class="population">AKTUELLE BEVÖLKERUNG: 7</div> 
-  </div> 
-</section>
-  
-
-  </main>
-</body>
-</html>
+      <section class="simple-card" aria-labelledby="card-head2">
+        <img src="Land8.jpg" alt="Propagandaposter" />
+        <div class="caption" id="card-head2">Wahlposter 2</div>
+      </section>
+    </div>
 
