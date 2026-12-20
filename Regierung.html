@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/jpeg" href="Land10.jpg">
+<title>Regierung</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:0;
+    background:white;
+    color:black;
+}
+
+.page-wrapper{
+    width:1150px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-top:40px;
+    font-size:40px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#555;
+    margin-bottom:40px;
+}
+
+.projekt-block{
+    max-width:1050px;
+    margin:30px auto;
+    padding:25px;
+    background:#f0f0f0;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* ========================= */
+/* Obere breite Textbox      */
+/* ========================= */
+
+.wide-textbox{
+    width:100%;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:left;
+    line-height:1.6;
+    box-sizing:border-box;
+}
+
+/* ========================= */
+/* Bild + Text abwechselnd   */
+/* ========================= */
+
+.content-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+}
+
+.content-row.reverse{
+    flex-direction:row-reverse;
+}
+
+.textbox{
+    width:520px;
+    min-height:420px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:left;
+    line-height:1.6;
+    box-sizing:border-box;
+}
+
+.content-row img{
+    width:420px;
+    height:420px;
+    object-fit:contain;
+    background:white;
+    border-radius:10px;
+}
+
+/* ========================= */
+/* Pfeil nach unten          */
+/* ========================= */
+
+.arrow-down{
+    text-align:center;
+    font-size:45px;
+    color:#555;
+    margin:10px 0;
+    user-select:none;
+}
+
+/* ========================= */
+/* Bilder in Originalgrösse  */
+/* ========================= */
+
+.original-images{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    margin:50px auto;
+    flex-wrap:wrap;
+}
+
+.original-images img{
+    width:auto;
+    height:auto;
+    border-radius:10px;
+}
+
+/* ========================= */
+/* Zurück                    */
+/* ========================= */
+
+.back-box{
+    width:120px;
+    margin:40px auto;
+    padding:10px;
+    text-align:center;
+    background:#f0f0f0;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.back-box:hover{
+    background:#ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+<h1>Regierung</h1>
+<p class="subtitle">
+Wie das Land Kardemon regiert und organisiert wird.
+</p>
+
+<!-- Breite Textbox ganz oben -->
+<div class="projekt-block">
+    <h2>Über die Regierung</h2>
+    <div class="wide-textbox">
+        Hier steht die allgemeine Erklärung zur Regierung von Kardemon. Du kannst hier beschreiben, welche Staatsform das Land hat, wie Gesetze gemacht werden und wie der gesamte Ablauf vom ersten Schritt bis zur Entscheidung funktioniert.
+    </div>
+</div>
+
+<div class="arrow-down">↓</div>
+
+<!-- Stufe 1: Bild links, Text rechts -->
+<div class="projekt-block">
+    <h2>Schritt 1: Titel</h2>
+    <div class="content-row">
+        <img src="Bild1.jpg" alt="Bild 1">
+        <div class="textbox">
+            Hier steht der Text zum ersten Teil der Regierung (passend zu Bild 1). Da das Bild links ist, steht diese Textbox automatisch auf der rechten Seite.
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">↓</div>
+
+<!-- Stufe 2: Text links, Bild rechts -->
+<div class="projekt-block">
+    <h2>Schritt 2: Titel</h2>
+    <div class="content-row reverse">
+        <img src="Bild2.jpg" alt="Bild 2">
+        <div class="textbox">
+            Hier steht der Text zum zweiten Teil der Regierung (passend zu Bild 2). Durch die Klasse "reverse" steht das Bild jetzt rechts und der Text links.
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">↓</div>
+
+<!-- Stufe 3: Bild links, Text rechts -->
+<div class="projekt-block">
+    <h2>Schritt 3: Titel</h2>
+    <div class="content-row">
+        <img src="Bild3.jpg" alt="Bild 3">
+        <div class="textbox">
+            Hier steht der Text zum dritten Teil (passend zu Bild 3). Das Bild ist wieder auf der linken Seite und der Text auf der rechten Seite. Du kannst diesen Block und den Pfeil einfach kopieren, falls du noch mehr Schritte brauchst.
+        </div>
+    </div>
+</div>
+
+<!-- Zwei Bilder in Originalgrösse nebeneinander -->
+<div class="original-images">
+    <img src="Land6.jpg" alt="Land 6">
+    <img src="Land8.jpg" alt="Land 8">
+</div>
+
+<!-- Zurück-Knopf -->
+<div class="back-box" onclick="window.location.href='Land.html'">
+    Zurück
+</div>
+
+</div>
+
+</body>
+</html>
