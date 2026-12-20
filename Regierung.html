@@ -190,6 +190,50 @@ h1{
 }
 
 /* ========================= */
+/* Längliche Box unten       */
+/* ========================= */
+
+.hiring {
+    max-width: 1050px;
+    margin: 30px auto;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: #f0f0f0;
+    padding: 25px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.hiring img {
+    width: 160px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.hiring .text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+.hiring .title {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.hiring .description {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ========================= */
 /* Zurück                    */
 /* ========================= */
 
@@ -282,7 +326,17 @@ Na ja halt einfach die Regierung und Wahlen und so
         </div>
     </div>
 </div>
-    
+
+<!-- Längliche Box unten -->
+<div class="hiring">
+    <img src="Land15.jpg" alt="Regierungsbild">
+    <div class="text">
+        <div class="title">Hier kommt dein Titel hin</div>
+        <div class="description">
+            Hier kommt dein Beschreibungstext hin. Du kannst diesen Text einfach durch deinen eigenen Inhalt über die Regierung, Wahlen oder Kandidaten ersetzen.
+        </div>
+    </div>
+</div>
 
 <!-- Zurück-Knopf -->
 <div class="back-box" onclick="window.location.href='Land.html'">
