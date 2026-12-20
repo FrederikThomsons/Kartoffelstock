@@ -314,9 +314,9 @@ Na ja halt einfach die Regierung und Wahlen und so
     <img src="Land8.jpg" alt="Land 8">
 </div>
 
-<!-- Ausfahrbare Box -->
-<div class="accordion-block" id="infoBox">
-    <div class="accordion-header" onclick="toggleBox()">
+<!-- Ausfahrbare Box 1 -->
+<div class="accordion-block">
+    <div class="accordion-header" onclick="toggleBox(this)">
         <span>Wahlposter</span>
         <span class="accordion-icon">▼</span>
     </div>
@@ -327,14 +327,15 @@ Na ja halt einfach die Regierung und Wahlen und so
     </div>
 </div>
 
-<div class="accordion-block" id="infoBox">
-    <div class="accordion-header" onclick="toggleBox()">
+<!-- Ausfahrbare Box 2 -->
+<div class="accordion-block">
+    <div class="accordion-header" onclick="toggleBox(this)">
         <span>Wahlalter</span>
         <span class="accordion-icon">▼</span>
     </div>
     <div class="accordion-content">
         <div class="wide-textbox">
-            Jede Person, unabhängig ihres Alters darf in Kardemon wählen, um eine wahre Demokratie zu erschaffen in der jede Meinung gilt. Die alleinige Bediengung um zu wählen ist eine Staatsbürgerschaft in Kardemon.
+            Jede Person, unabhängig ihres Alters darf in Kardemon wählen, um eine wahre Demokratie zu erschaffen in der jede Meinung gilt. Die alleinige Bedingung um zu wählen ist eine Staatsbürgerschaft in Kardemon.
         </div>
     </div>
 </div>
@@ -358,8 +359,8 @@ Na ja halt einfach die Regierung und Wahlen und so
 </div>
 
 <script>
-function toggleBox() {
-    const box = document.getElementById("infoBox");
+function toggleBox(header) {
+    const box = header.parentElement;
     box.classList.toggle("open");
 }
 </script>
