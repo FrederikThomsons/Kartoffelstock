@@ -1,40 +1,99 @@
 <!DOCTYPE html>
-
 <html lang="de">
   
 <head>
   <meta charset="UTF-8">
   <title>Katzen Variationen</title>
-    <link rel="icon" type="image/jpeg" href="Land10.jpg">
-  <link rel="stylesheet" href="CSS.css">
+  <link rel="icon" type="image/jpeg" href="Land10.jpg">
+  
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    .bild-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    figure {
+      text-align: center;
+      margin: 0 0 35px 0; /* Abstand nach unten zum nächsten Bild */
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .header-bereich {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .zurueck-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .zurueck-button:hover {
+      background-color: #555;
+    }
+  </style>
 </head>
 
 <body>
 
- 
 <div class="bild-container">
 
-  <img src="FNJ1.png" alt="Flo sitzt auf einem Klo im Zoo">
-<br>
-<br>
-  <img src="FNJ2.png" alt="Wurm mit Fisch auf dem Tisch">
-<br>
-<br>
-  <img src="FNJ3.png" alt="Wurm und Flo im Zoo">
-<br>
-<br>
-  <img src="FNJ4.png" alt="Wurm träumt von Schafen">
-<br>
-<br>
-  <img src="FNJ5.png" alt="Wurm und Flo telefonieren">
-<br>
-<br>
-  <img src="FNJ6.png" alt="Wurm und Flo erschrecken sich vor einem Pferd mit vier Köpfen">
-<br>
+  <figure>
+    <img src="FNJ1.png" alt="Flo sitzt auf einem Klo im Zoo">
+    <figcaption>Kino Katze</figcaption>
+  </figure>
+
+  <figure>
+    <img src="FNJ2.png" alt="Wurm mit Fisch auf dem Tisch">
+    <figcaption>Belesene Katze</figcaption>
+  </figure>
+
+  <figure>
+    <img src="FNJ3.png" alt="Wurm und Flo im Zoo">
+    <figcaption>Katze Nummer 3</figcaption>
+  </figure>
+
+  <figure>
+    <img src="FNJ4.png" alt="Wurm träumt von Schafen">
+    <figcaption>Katze Nummer 4</figcaption>
+  </figure>
+
+  <figure>
+    <img src="FNJ5.png" alt="Wurm und Flo telefonieren">
+    <figcaption>Katze Nummer 5</figcaption>
+  </figure>
+
+  <figure>
+    <img src="FNJ6.png" alt="Wurm und Flo erschrecken sich vor einem Pferd mit vier Köpfen">
+    <figcaption>Katze Nummer 6</figcaption>
+  </figure>
+
 </div>
 
 <div class="header-bereich">
   <a href="Geschichte.html" class="zurueck-button">Zurück</a>
+</div>
 
 </body>
 </html>
